@@ -315,7 +315,7 @@ class ActivityManager {
 		}
 
 		foreach ($uniqueAffectedUser as $userId) {
-			$event->setAffectedUser($userId);
+			$event->setAffectedUser((string)$userId);
 
 			/** @noinspection DisconnectedForeachInstructionInspection */
 			$this->manager->publish($event);
@@ -360,7 +360,7 @@ class ActivityManager {
 			foreach ($uniqueAffectedUser as $userId) {
 				$subjectParams['view'] = $view;
 				$event->setSubject($subject, $subjectParams);
-				$event->setAffectedUser($userId);
+				$event->setAffectedUser((string)$userId);
 				$this->manager->publish($event);
 			}
 		}
@@ -382,7 +382,7 @@ class ActivityManager {
 			foreach ($uniqueAffectedUser as $userId) {
 				$subjectParams['view'] = $view;
 				$event->setSubject($subject, $subjectParams);
-				$event->setAffectedUser($userId);
+				$event->setAffectedUser((string)$userId);
 				$this->manager->publish($event);
 			}
 		}
@@ -444,7 +444,7 @@ class ActivityManager {
 
 		foreach (array_keys($recipients) as $userId) {
 			$this->setShareSubjectForRecipient($event, $userId);
-			$event->setAffectedUser($userId);
+			$event->setAffectedUser((string)$userId);
 
 			/** @noinspection DisconnectedForeachInstructionInspection */
 			$this->manager->publish($event);
